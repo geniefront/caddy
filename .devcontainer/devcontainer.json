@@ -1,0 +1,8 @@
+{
+  "name": "Handbook gateway",
+  "dockerComposeFile": "compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/repo",
+  "remoteUser": "vscode",
+  "shutdownAction": "stopCompose"
+}

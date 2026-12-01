@@ -1,0 +1,4 @@
+Dispatch checklist
+1. Confirm the order ID.
+2. Verify the carrier and departure window.
+3. Save the dispatch reference.

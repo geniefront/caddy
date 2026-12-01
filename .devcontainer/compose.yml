@@ -1,0 +1,11 @@
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/python:3.13
+    command: sleep infinity
+    volumes: ["..:/repo"]
+  gateway:
+    image: caddy:2.11.9-alpine
+    container_name: codex-handbook-gateway
+    command: ["caddy", "run", "--config", "/repo/workshop/gateway/Caddyfile", "--adapter", "caddyfile"]
+    ports: ["127.0.0.1:5190:8080"]
+    volumes: ["..:/repo:ro"]
