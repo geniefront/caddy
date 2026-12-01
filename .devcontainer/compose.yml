@@ -9,3 +9,18 @@ services:
     command: ["caddy", "run", "--config", "/repo/workshop/gateway/Caddyfile", "--adapter", "caddyfile"]
     ports: ["127.0.0.1:5190:8080"]
     volumes: ["..:/repo:ro"]
+  
+  primary:
+    image: mcr.microsoft.com/devcontainers/python:3.13
+    container_name: codex-handbook-primary
+    working_dir: /repo/workshop/gateway
+    command: ["python", "backend.py"]
+    environment: {BACKEND: primary}
+    volumes: ["..:/repo:ro"]
+  standby:
+    image: mcr.microsoft.com/devcontainers/python:3.13
+    container_name: codex-handbook-standby
+    working_dir: /repo/workshop/gateway
+    command: ["python", "backend.py"]
+    environment: {BACKEND: standby}
+    volumes: ["..:/repo:ro"]
